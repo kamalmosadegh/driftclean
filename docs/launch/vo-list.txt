@@ -1,0 +1,5 @@
+file 'vo-1-hook.mp3'
+file 'vo-2-command.mp3'
+file 'vo-3-score.mp3'
+file 'vo-4-fixplan.mp3'
+file 'vo-5-cta.mp3'
