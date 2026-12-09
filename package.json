@@ -42,7 +42,7 @@
     "benchmark": "npm run build && node dist/src/cli.js fixtures/benchmark --json --timeline",
     "build": "tsc -p tsconfig.json",
     "lint": "tsc -p tsconfig.json --noEmit",
-    "test": "npm run build && node --test \"dist/tests/*.test.js\"",
+    "test": "npm run build && node --test dist/tests/*.test.js",
     "postbuild": "cp src/parser-py/extract.py dist/src/extract.py"
   },
   "type": "module",
