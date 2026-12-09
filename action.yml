@@ -8,11 +8,27 @@ runs:
       uses: actions/setup-node@v4
       with:
         node-version: "20"
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+    - name: Install dependencies
+      shell: bash
+      run: npm ci
+    - name: Build
+      shell: bash
+      run: npm run build
     - name: Run DriftClean
       shell: bash
       run: |
-        npx -y driftclean@0.1.0 . --json --threshold ${{ inputs.threshold }} > driftclean-report.json || echo "driftclean_exit=$?" >> "$GITHUB_ENV"
+        node dist/src/cli.js ${{ inputs.targets }} --json --threshold ${{ inputs.threshold }} > driftclean-report.json || echo "driftclean_exit=$?" >> "$GITHUB_ENV"
         node -e "const r=require('./driftclean-report.json'); console.log('Drift Score: '+r.driftScore+'/100 ('+r.grade+')'); console.log('Clone groups: '+(r.metrics.totalExactCloneGroups||0)+' · Dead exports: '+(r.metrics.trulyDeadExportsCount||0)+' · Blind writes: '+(r.metrics.writeBeforeRepoSearchPct||0)+'%')"
+    - name: Enforce threshold gate
+      if: env.driftclean_exit != '' && env.driftclean_exit != '0'
+      shell: bash
+      run: |
+        echo "Drift Score below threshold ${{ inputs.threshold }} (driftclean exit ${{ env.driftclean_exit }})"
+        exit ${{ env.driftclean_exit }}
     - name: Post PR comment
       if: github.event_name == 'pull_request'
       uses: actions/github-script@v7
@@ -50,6 +66,10 @@ inputs:
     description: "Fail the job if the Drift Score is below this (0-100)."
     required: false
     default: "70"
+  targets:
+    description: "Paths to audit (space-separated). Defaults to the whole repo."
+    required: false
+    default: "."
 branding:
   icon: "activity"
   color: "blue"

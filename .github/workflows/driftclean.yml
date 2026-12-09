@@ -14,3 +14,7 @@ jobs:
       - uses: ./  # this repo's own action (action.yml)
         with:
           threshold: "70"
+          # fixtures/ holds deliberately planted clones for the benchmark
+          # (it scores ~5/100 by design), and docs/launch is video-render
+          # scripts, not shipped code — audit the shipped code + its tests.
+          targets: "src tests"
