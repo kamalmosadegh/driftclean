@@ -18,7 +18,7 @@
     ".": "./dist/src/index.js"
   },
   "files": [
-    "dist/",
+    "dist/src/",
     "src/parser-py/extract.py",
     "README.md",
     "FIXES.md",
