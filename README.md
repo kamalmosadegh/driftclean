@@ -98,3 +98,5 @@ npm install
 npm test        # 39 tests, build + node --test
 npm run lint    # tsc --noEmit
 ```
+
+Requires Node.js 20+ (tests verified on Node 20.19 and 24.22).
