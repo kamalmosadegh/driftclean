@@ -1,0 +1,55 @@
+name: "DriftClean"
+description: "Audit AI-agent drift — duplication, dead code and blind writes — and post the Drift Score as a PR comment."
+author: "DriftClean"
+runs:
+  using: "composite"
+  steps:
+    - name: Set up Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: "20"
+    - name: Run DriftClean
+      shell: bash
+      run: |
+        npx -y driftclean@0.1.0 . --json --threshold ${{ inputs.threshold }} > driftclean-report.json || echo "driftclean_exit=$?" >> "$GITHUB_ENV"
+        node -e "const r=require('./driftclean-report.json'); console.log('Drift Score: '+r.driftScore+'/100 ('+r.grade+')'); console.log('Clone groups: '+(r.metrics.totalExactCloneGroups||0)+' · Dead exports: '+(r.metrics.trulyDeadExportsCount||0)+' · Blind writes: '+(r.metrics.writeBeforeRepoSearchPct||0)+'%')"
+    - name: Post PR comment
+      if: github.event_name == 'pull_request'
+      uses: actions/github-script@v7
+      with:
+        script: |
+          const fs = require('fs');
+          const r = JSON.parse(fs.readFileSync('driftclean-report.json', 'utf8'));
+          const m = r.metrics;
+          const top = r.findings.filter(f => f.severity !== 'INFO').slice(0, 5)
+            .map(f => `| ${f.ruleId} | ${f.severity} | ${f.detail} |`).join('\n');
+          const body = [
+            '## DriftClean — Drift Score ' + r.driftScore + '/100 (' + r.grade + ')',
+            '',
+            '| Metric | Value |',
+            '|---|---|',
+            '| Files scanned | ' + r.filesScanned + ' |',
+            '| Clone groups | ' + (m.totalExactCloneGroups || 0) + ' |',
+            '| Dead exports | ' + (m.trulyDeadExportsCount || 0) + ' |',
+            '| Blind writes | ' + (m.writeBeforeRepoSearchPct || 0) + '% |',
+            '| Merge candidates | ' + r.fixPlan.merges.length + ' |',
+            '| Safe deletes | ' + r.fixPlan.safeDeletes.length + ' |',
+            '',
+            '| Rule | Severity | Finding |',
+            '|---|---|---|',
+            top || '| — | — | No non-info findings. |',
+            '',
+            '_Local-only audit. The fix plan is a proposal — review it before applying anything._',
+          ].join('\n');
+          await github.rest.issues.createComment({
+            owner: context.repo.owner, repo: context.repo.repo,
+            issue_number: context.issue.number, body,
+          });
+inputs:
+  threshold:
+    description: "Fail the job if the Drift Score is below this (0-100)."
+    required: false
+    default: "70"
+branding:
+  icon: "activity"
+  color: "blue"

@@ -1,0 +1,3 @@
+{"type": "assistant", "timestamp": "2026-11-29T09:00:00Z", "message": {"id": "msg_01", "content": [{"type": "tool_use", "id": "toolu_h7_1", "name": "Write", "input": {"file_path": "/repo/src/helpers.ts", "content": "export function formatElapsed(ms) {\n  return `${ms}ms`;\n}\n"}}]}}
+{"type": "assistant", "timestamp": "2026-11-29T09:01:00Z", "message": {"id": "msg_02", "content": [{"type": "tool_use", "id": "toolu_h7_2", "name": "Grep", "input": {"pattern": "formatElapsed"}}]}}
+{"type": "assistant", "timestamp": "2026-11-29T09:02:00Z", "message": {"id": "msg_03", "content": [{"type": "tool_use", "id": "toolu_h7_3", "name": "Edit", "input": {"file_path": "/repo/src/existing.ts", "new_string": "export function parseTitle(raw) {\n  return raw.trim();\n}\n"}}]}}

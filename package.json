@@ -1,0 +1,50 @@
+{
+  "author": "Muse (from-scratch design)",
+  "bin": {
+    "driftclean": "dist/src/cli.js"
+  },
+  "dependencies": {
+    "typescript": "^5.6.0"
+  },
+  "description": "DriftClean \u2014 an AI-agent drift auditor. Measures how coding agents drift a codebase over time: duplication, dead code and blind writes, in one explainable Drift Score. AST-based for JS/TS and Python, with semantic similarity, a safe fix plan, incremental caching and an agent-habit timeline.",
+  "devDependencies": {
+    "@types/node": "^22.0.0"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "python": ">=3.9"
+  },
+  "exports": {
+    ".": "./dist/src/index.js"
+  },
+  "files": [
+    "dist/",
+    "src/parser-py/extract.py",
+    "README.md",
+    "FIXES.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "driftclean",
+    "code-clones",
+    "dead-code",
+    "static-analysis",
+    "typescript",
+    "python-ast",
+    "ai-agents",
+    "claude-code",
+    "codex"
+  ],
+  "license": "MIT",
+  "main": "dist/src/index.js",
+  "name": "driftclean",
+  "scripts": {
+    "benchmark": "npm run build && node dist/src/cli.js fixtures/benchmark --json --timeline",
+    "build": "tsc -p tsconfig.json",
+    "lint": "tsc -p tsconfig.json --noEmit",
+    "test": "npm run build && node --test \"dist/tests/*.test.js\"",
+    "postbuild": "cp src/parser-py/extract.py dist/src/extract.py"
+  },
+  "type": "module",
+  "version": "0.1.0"
+}

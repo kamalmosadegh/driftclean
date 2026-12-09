@@ -1,0 +1,14 @@
+export const VERSION = "0.1.0";
+export { analyze } from "./analyze.js";
+export { detectClones } from "./clones.js";
+export { detectDeadExports } from "./dead-exports.js";
+export { analyzeTranscripts } from "./transcripts.js";
+export { computeScore } from "./scoring.js";
+export { buildFixPlan } from "./fixplan.js";
+export { semanticSimilarity } from "./semantic.js";
+export { driftBadgeSvg, badgeMarkdown } from "./badge.js";
+export { shareDrafts } from "./share.js";
+export { htmlReport } from "./html-report.js";
+export { applyFix, runCommand } from "./fix-apply.js";
+export { DEFAULT_CONFIG, loadConfig, RULE_META } from "./config.js";
+export { parseGitignore } from "./traversal.js";

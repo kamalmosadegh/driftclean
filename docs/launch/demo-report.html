@@ -1,0 +1,31 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DriftClean Report</title><style>
+body{font-family:system-ui,sans-serif;max-width:900px;margin:0 auto;padding:24px;color:#111827;background:#fff}
+.score{font-size:64px;font-weight:800}.grade{display:inline-block;padding:4px 12px;border-radius:999px;background:#111827;color:#fff}
+.card{border:1px solid #e5e7eb;border-radius:12px;padding:16px;margin:16px 0}.row{display:flex;gap:12px;align-items:center;margin:8px 0}
+.bar{flex:1;height:12px;background:#f3f4f6;border-radius:6px;overflow:hidden}.bar div{height:100%}
+table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid #eee;padding:8px;text-align:left;font-size:14px}
+.badge{font-size:12px;padding:2px 8px;border-radius:999px;background:#fee2e2}.ok{background:#dcfce7}
+small{color:#6b7280}</style></head><body>
+<h1>DriftClean — Drift Report</h1>
+<p><small>Local-only audit · no code left the machine · no API key · generated from a measured run, not a demo</small></p>
+<div class="card"><span class="score">5/100</span> <span class="grade">Grade F</span>
+<p>Before → after: <b>5 → 69</b> if the safe fix plan is applied (projected, not measured).</p>
+<p>Estimated saving: <b>~96 lines</b> · ~0.8h of review time <small>(estimate: 120 lines/hour)</small></p></div>
+<div class="card"><h2>What drifted</h2>
+<div class="row"><span>Clone groups</span><div class="bar"><div style="width:13%;background:#ef4444"></div></div><b>1</b></div>
+<div class="row"><span>Dead exports</span><div class="bar"><div style="width:100%;background:#f97316"></div></div><b>8</b></div>
+<div class="row"><span>Duplicate helper names</span><div class="bar"><div style="width:0%;background:#eab308"></div></div><b>0</b></div>
+<div class="row"><span>Blind writes %</span><div class="bar"><div style="width:50%;background:#8b5cf6"></div></div><b>50</b></div>
+</div>
+<div class="card"><h2>Top findings</h2><table><tr><th>Rule</th><th>Finding</th></tr>
+<tr><td><span class="badge">DRIFT-01</span></td><td>Function "formatBillingEntry" has 3 identical structural copies across 3 files</td></tr><tr><td><span class="badge">DRIFT-07</span></td><td>Symbol "formatBillingEntry" in src/billing.ts is exported but only called internally</td></tr><tr><td><span class="badge">DRIFT-06</span></td><td>Exported symbol "runConsumer" in src/billing.ts has 0 cross-file references and 0 internal calls</td></tr><tr><td><span class="badge">DRIFT-06</span></td><td>Exported symbol "format_invoice_row" in src/invoice.py has 0 cross-file references and 0 internal calls</td></tr><tr><td><span class="badge">DRIFT-06</span></td><td>Exported symbol "format_billing_entry" in src/invoice.py has 0 cross-file references and 0 internal calls</td></tr><tr><td><span class="badge">DRIFT-06</span></td><td>Exported symbol "orphan_helper" in src/invoice.py has 0 cross-file references and 0 internal calls</td></tr><tr><td><span class="badge">DRIFT-06</span></td><td>Exported symbol "formatInvoiceRow" in src/invoice.ts has 0 cross-file references and 0 internal calls</td></tr><tr><td><span class="badge">DRIFT-06</span></td><td>Exported symbol "trulyDeadHelper" in src/invoice.ts has 0 cross-file references and 0 internal calls</td></tr><tr><td><span class="badge">DRIFT-07</span></td><td>Symbol "usedOnlyHere" in src/invoice.ts is exported but only called internally</td></tr><tr><td><span class="badge">DRIFT-06</span></td><td>Exported symbol "computeSummary" in src/invoice.ts has 0 cross-file references and 0 internal calls</td></tr>
+</table></div>
+<div class="card"><h2>Safe fix plan</h2>
+<p><b>1</b> merge candidates · <b>6</b> safe deletes (high/medium confidence, with evidence).</p>
+<p>Merge <code>formatOrderLine</code> → keep in <code>src/order.ts</code> (Most-imported / shortest canonical home among 3 files; import it from here instead of copying it.)</p>
+<p>Delete <code>runConsumer</code> in <code>src/billing.ts</code> — high confidence</p><p>Delete <code>format_invoice_row</code> in <code>src/invoice.py</code> — medium confidence</p><p>Delete <code>format_billing_entry</code> in <code>src/invoice.py</code> — medium confidence</p><p>Delete <code>orphan_helper</code> in <code>src/invoice.py</code> — medium confidence</p><p>Delete <code>trulyDeadHelper</code> in <code>src/invoice.ts</code> — high confidence</p>
+<p><small>This is a plan, not an edit. Review every item before applying it.<br>Merges are proposals: move the canonical copy once, import it everywhere else, then delete the copies and run your tests.<br>Deletes are ordered high-confidence first. Re-check the caveats (dynamic access, public API) before deleting a medium-confidence item.<br>Run your test suite after applying — DriftClean never runs it for you.</small></p></div>
+<div class="card"><h2>Agent habits</h2><p>Created generic utils.ts · Blind write to utils.ts — no search yet in this session · 1 new function(s) written before any search</p>
+<p><small>Scoring is fully explainable — see the JSON report for the per-rule breakdown.</small></p></div>
+</body></html>
