@@ -46,5 +46,5 @@
     "postbuild": "cp src/parser-py/extract.py dist/src/extract.py"
   },
   "type": "module",
-  "version": "0.1.0"
+  "version": "0.1.1"
 }
